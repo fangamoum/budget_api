@@ -12,9 +12,11 @@ const dao = BudgetDAOFactory.getDAO();
 
 const b1 = new Budget("alimentation" , 1200 , 1);
 const budgets = dao.findAll()
+const trouve = dao.findById(2);
+const absent = dao.findById(100);
 const nb_budget = budgets.length;
-
 console.log(nb_budget);
+console.log(absent);
 
 
 app.listen(PORT, () => {

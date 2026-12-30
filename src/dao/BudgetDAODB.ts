@@ -29,4 +29,19 @@ export class BudgetDAODB implements BudgetDAO{
                 )
         );
     }
+
+    findById(id: number): Budget | undefined {
+        const row = db.prepare('SELECT * FROM budget Where id = ?').get(id) as any;
+
+        if (!row){
+            return undefined;
+        }
+
+        return new Budget(
+            row.libelle,
+            row.plafond_mensuel,
+            row.id_user,
+            row.id
+        );
+    }
 }
