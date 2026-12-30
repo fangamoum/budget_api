@@ -1,14 +1,18 @@
 import express, { Application, Request, Response } from 'express';
+import './config/database';
+import { Budget } from './models/Budget';
 
 const app: Application = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 
-// Route de test pour vérifier que le serveur tourne
-app.get('/health', (req: Request, res: Response) => {
-  res.json({ status: 'ok', message: 'Le serveur fonctionne' });
-});
+const b1 = new Budget("alimentation" , 1200 , 1);
+
+console.log(b1);
+
+console.log(b1.getLibelle());
+
 
 app.listen(PORT, () => {
   console.log(`Serveur démarré sur http://localhost:${PORT}`);
