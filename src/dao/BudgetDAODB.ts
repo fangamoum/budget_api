@@ -44,4 +44,26 @@ export class BudgetDAODB implements BudgetDAO{
             row.id
         );
     }
+
+    update(id: number, budget: Budget): Budget | undefined {
+        const result = db.prepare(
+            'UPDATE budget SET libelle = ? , plafond_mensuel = ? , id_user = ? Where id = ?'
+        ).run(budget.libelle, budget.plafondMensuel,budget.idUser,id);
+
+        if (result.changes === 0) {
+            return undefined;
+        }
+
+        return new Budget (
+            budget.libelle,
+            budget.plafondMensuel,
+            budget.idUser,
+            id
+        );
+    }
+
+    delete(id: number): boolean {
+         const result = db.prepare('DELETE FROM budget WHERE id = ?').run(id);
+         return result.changes > 0;
+  }
 }
