@@ -1,17 +1,20 @@
 import express, { Application, Request, Response } from 'express';
 import './config/database';
 import { Budget } from './models/Budget';
+import { BudgetDAOFactory } from './factory/BudgetDAOFactory';
 
 const app: Application = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 
+const dao = BudgetDAOFactory.getDAO();
+
 const b1 = new Budget("alimentation" , 1200 , 1);
+const budgets = dao.findAll()
+const nb_budget = budgets.length;
 
-console.log(b1);
-
-console.log(b1.getLibelle());
+console.log(nb_budget);
 
 
 app.listen(PORT, () => {
